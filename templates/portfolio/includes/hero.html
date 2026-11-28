@@ -1,0 +1,96 @@
+{% load static %}
+<section id="hero" class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-grid">
+            <!-- Left: Hero Text Content -->
+            <div class="hero-content reveal-fade-up">
+                <div class="hero-kicker-wrapper">
+                    <span class="hero-kicker">{{ profile.kicker }}</span>
+                    <span class="kicker-line"></span>
+                </div>
+
+                <h1 class="hero-title">
+                    Hi, I'm <br>
+                    <span class="hero-name">{{ profile.name }}</span><br>
+                    <span class="hero-subtitle-italic">{{ profile.title }}</span>
+                </h1>
+
+                <p class="hero-bio">
+                    {{ profile.hero_bio }}
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">
+                        <span>Explore My Work</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Hero Portrait / Image -->
+            <div class="hero-visual reveal-fade-left">
+                <div class="hero-image-frame">
+                    <div class="hero-image-backdrop"></div>
+                    {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="hero-portrait-img" loading="eager">
+                    {% else %}
+                        <img src="{% static profile.static_profile_image %}" alt="{{ profile.name }}" class="hero-portrait-img" loading="eager">
+                    {% endif %}
+                    <div class="hero-floating-badge">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">Open to Internship Opportunities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Bottom Info Bar (Matching Reference Panel 1) -->
+        <div class="hero-info-bar-container reveal-fade-up">
+            <div class="hero-info-bar">
+                <!-- Email Item -->
+                <a href="mailto:{{ profile.email }}" class="info-item">
+                    <span class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </span>
+                    <span class="info-text">{{ profile.email }}</span>
+                </a>
+
+                <div class="info-divider"></div>
+
+                <!-- Location Item -->
+                <div class="info-item">
+                    <span class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </span>
+                    <span class="info-text">{{ profile.location }}</span>
+                </div>
+
+                <div class="info-divider"></div>
+
+                <!-- LinkedIn / GitHub Item -->
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="info-item">
+                    <span class="info-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </span>
+                    <span class="info-text">www.linkedin.com/in/tamanna-suthar-6917a9423</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
