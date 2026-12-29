@@ -1,16 +1,27 @@
 # Tamanna Suthar — Portfolio
 
-This portfolio uses HTML, CSS, JavaScript, Django, and SQLite. The existing visual theme and responsive styles are retained.
+This portfolio uses HTML, CSS, JavaScript, Django, and PostgreSQL, configured for deployment on Vercel. The existing visual theme, content, and responsive styles are retained.
 
-## Run locally
+## Run locally with PostgreSQL
 
-1. Install Python 3.10 or newer.
-2. Open this folder in VS Code.
-3. Open a terminal in this folder.
-4. Install the required packages:
+1. Install Python 3.12 (or 3.10+) and PostgreSQL.
+2. Open a terminal in this folder and install the required packages:
 
 ```powershell
 pip install -r requirements.txt
+```
+
+3. Set your PostgreSQL connection string (or copy `.env.example` to `.env` and export `DATABASE_URL` or `PGDATABASE`/`PGUSER`/`PGPASSWORD`/`PGHOST`/`PGPORT`):
+
+```powershell
+$env:DATABASE_URL="postgresql://postgres:your_password@localhost:5432/portfolio"
+```
+
+4. Run migrations and load the initial portfolio content:
+
+```powershell
+python manage.py migrate
+python manage.py seed_portfolio
 ```
 
 5. Start the website:
@@ -20,6 +31,16 @@ python manage.py runserver
 ```
 
 6. Open http://127.0.0.1:8000/ in your browser.
+
+## Deploy on Vercel
+
+1. Create a managed PostgreSQL database (such as Neon, Supabase, or Vercel Postgres) and copy its connection string.
+2. Push this repository to GitHub and import it into Vercel.
+3. In Vercel **Project Settings → Environment Variables**, add:
+   - `DATABASE_URL`: your PostgreSQL connection string
+   - `SECRET_KEY`: a strong random Django secret key
+   - `DEBUG`: `False`
+4. Deploy. `build_files.sh` will automatically install dependencies, collect static files, run `migrate`, and run `seed_portfolio` to populate your portfolio content into PostgreSQL.
 
 ## Main folders
 

@@ -1,0 +1,383 @@
+[
+{
+  "model": "portfolio.profile",
+  "pk": 1,
+  "fields": {
+    "name": "Tamanna Suthar",
+    "title": "Aspiring Software Developer.",
+    "kicker": "SOFTWARE DEVELOPER | FULL-STACK DEVELOPMENT",
+    "hero_headline": "Aspiring Software Developer.",
+    "hero_bio": "I'm passionate about building modern web applications and exploring full-stack development. I work with technologies like HTML, CSS, JavaScript, Node.js and React, while expanding my knowledge of the MERN Stack to develop practical and user-friendly software solutions.",
+    "about_kicker": "ABOUT ME",
+    "about_title": "Hello!",
+    "about_bio_p1": "I'm a BSc IT student passionate about software development and building modern web applications. I have a foundation in frontend and backend technologies and am currently expanding my expertise in full-stack development with the MERN Stack — MongoDB, Express.js, React.js, and Node.js.",
+    "about_bio_p2": "Through academic and personal projects, I have gained practical exposure to web application development, backend functionality, database management, and API integration. I enjoy creating responsive applications, writing structured code, and turning ideas into functional software solutions.",
+    "about_script_quote": "Learning, building, and improving one project at a time.",
+    "strengths": "Curious Learner & Tech Enthusiast\nHands-on Project Experience\nTeamwork & Communication\nAttention to Detail\nOpen to Feedback & Improvement",
+    "stat_experience_years": "",
+    "stat_experience_label": "",
+    "stat_projects_completed": "",
+    "stat_projects_label": "",
+    "stat_commits": "",
+    "stat_commits_label": "",
+    "stat_commitment": "",
+    "stat_commitment_label": "",
+    "email": "tamannasuthar23@gmail.com",
+    "phone": "",
+    "location": "Ahmedabad | Gujarat",
+    "linkedin_url": "https://www.linkedin.com/in/tamanna-suthar-6917a9423",
+    "github_url": "https://github.com/tamannasuthar23",
+    "resume_url": "/static/files/Tamanna_Suthar_Resume.pdf",
+    "profile_image": "",
+    "about_image": "",
+    "static_profile_image": "images/tamanna_profile.png",
+    "static_about_image": "images/workspace_about.jpg"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 7,
+  "fields": {
+    "title": "Frontend Development",
+    "description": "Creating responsive and user-friendly web interfaces using HTML, CSS, and JavaScript.",
+    "icon_svg": "",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 8,
+  "fields": {
+    "title": "Backend Development",
+    "description": "Learning to develop server-side applications, handle business logic, and build backend functionality using Python and Django.",
+    "icon_svg": "",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 9,
+  "fields": {
+    "title": "Database Management",
+    "description": "Working with SQL and MongoDB to understand data organization, storage, and database operations.",
+    "icon_svg": "",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 10,
+  "fields": {
+    "title": "Full-Stack Web Development",
+    "description": "Exploring how frontend, backend, and databases work together to build complete web applications.",
+    "icon_svg": "",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 11,
+  "fields": {
+    "title": "Problem Solving",
+    "description": "Improving logical thinking, debugging issues, and developing practical solutions through coding exercises and project work.",
+    "icon_svg": "",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 9,
+  "fields": {
+    "title": "Full-Stack Development Intern",
+    "organization": "Saiket Systems",
+    "exp_type": "internship",
+    "period": "September 2026 – October 2026",
+    "location": "Remote",
+    "description": "Worked on practical full-stack development tasks involving responsive user interfaces, JavaScript interactions, and REST API integration. Gained exposure to modern development workflows and server-side application concepts.",
+    "technologies": "HTML5, CSS3, JavaScript, Node.js, Express.js, React, RESTful APIs, Postman",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 10,
+  "fields": {
+    "title": "ShopTrack – Inventory Management System",
+    "organization": "Academic Project",
+    "exp_type": "project",
+    "period": "Academic Project",
+    "location": "",
+    "description": "A full-stack inventory management application designed to manage products, stock levels, sales, purchases, and supplier records. Developed using Django with a structured database to understand real-world inventory workflows and backend operations.",
+    "technologies": "Python, Django, HTML5, CSS3, JavaScript, SQL",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 11,
+  "fields": {
+    "title": "AI Video Studio – AI-Native Video Creation & Editing Platform",
+    "organization": "Personal Project",
+    "exp_type": "project",
+    "period": "In Development",
+    "location": "",
+    "description": "Exploring the development of an AI-powered video editing platform that aims to convert natural language instructions into editable video timeline operations. The project focuses on understanding AI integration, video processing, automated captions, scene detection, and multi-track editing workflows.",
+    "technologies": "React, TypeScript, Node.js, Express.js, MongoDB, Redis, BullMQ, FFmpeg, AI APIs",
+    "order": 3
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 12,
+  "fields": {
+    "title": "Bachelor of Science in Information Technology (BSc IT)",
+    "organization": "Centre for Professional Courses • Gujarat University",
+    "exp_type": "education",
+    "period": "2024 – Present",
+    "location": "",
+    "description": "Currently pursuing BSc IT with a focus on software development, programming, database management, web technologies, and operating systems. Continuously strengthening technical knowledge through academic learning and practical projects.",
+    "technologies": "Python, Java, JavaScript, SQL, MongoDB, Web Technologies, Software Engineering, Database Management",
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.skillcategory",
+  "pk": 11,
+  "fields": {
+    "name": "Programming Languages",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.skillcategory",
+  "pk": 12,
+  "fields": {
+    "name": "Frontend Development",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.skillcategory",
+  "pk": 13,
+  "fields": {
+    "name": "Backend Development",
+    "order": 3
+  }
+},
+{
+  "model": "portfolio.skillcategory",
+  "pk": 14,
+  "fields": {
+    "name": "Database Management",
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.skillcategory",
+  "pk": 15,
+  "fields": {
+    "name": "Developer Tools & Workflow",
+    "order": 5
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 34,
+  "fields": {
+    "category": 11,
+    "name": "Python",
+    "proficiency": 70,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 1,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 35,
+  "fields": {
+    "category": 11,
+    "name": "JavaScript",
+    "proficiency": 75,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 2,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 36,
+  "fields": {
+    "category": 11,
+    "name": "TypeScript",
+    "proficiency": 60,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 3,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 37,
+  "fields": {
+    "category": 12,
+    "name": "HTML5",
+    "proficiency": 80,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 1,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 38,
+  "fields": {
+    "category": 12,
+    "name": "CSS3",
+    "proficiency": 70,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 2,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 39,
+  "fields": {
+    "category": 12,
+    "name": "React",
+    "proficiency": 49,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 3,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 40,
+  "fields": {
+    "category": 13,
+    "name": "Django",
+    "proficiency": 75,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 1,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 41,
+  "fields": {
+    "category": 13,
+    "name": "Node.js",
+    "proficiency": 80,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 2,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 42,
+  "fields": {
+    "category": 13,
+    "name": "Express.js",
+    "proficiency": 80,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 3,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 43,
+  "fields": {
+    "category": 14,
+    "name": "SQL",
+    "proficiency": 75,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 1,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 44,
+  "fields": {
+    "category": 14,
+    "name": "MongoDB",
+    "proficiency": 80,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 2,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 45,
+  "fields": {
+    "category": 15,
+    "name": "Git",
+    "proficiency": 75,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 1,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 46,
+  "fields": {
+    "category": 15,
+    "name": "GitHub",
+    "proficiency": 75,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 2,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 47,
+  "fields": {
+    "category": 15,
+    "name": "Postman",
+    "proficiency": 80,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 3,
+    "is_featured": true
+  }
+},
+{
+  "model": "portfolio.skill",
+  "pk": 48,
+  "fields": {
+    "category": 15,
+    "name": "VS Code",
+    "proficiency": 85,
+    "icon_svg": "",
+    "badge_color": "#9e8571",
+    "order": 4,
+    "is_featured": true
+  }
+}
+]
