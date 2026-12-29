@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -o errexit
 
-uv pip install --system -r requirements.txt
-python3 manage.py collectstatic --noinput
+uv python install 3.12
+uv pip install --python 3.12 -r requirements.txt
+
+uv run --python 3.12 --no-project python manage.py collectstatic --noinput
 
 if [ -n "${DATABASE_URL:-${POSTGRES_URL:-}}" ]; then
-  python3 manage.py migrate --noinput
-  python3 manage.py seed_portfolio
+  uv run --python 3.12 --no-project python manage.py migrate --noinput
+  uv run --python 3.12 --no-project python manage.py seed_portfolio
 fi
