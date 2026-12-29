@@ -2,7 +2,7 @@
 set -o errexit
 
 uv python install 3.12
-uv pip install --python 3.12 -r requirements.txt
+uv pip install --python 3.12 --system -r requirements.txt
 
 uv run --python 3.12 --no-project python manage.py collectstatic --noinput
 
