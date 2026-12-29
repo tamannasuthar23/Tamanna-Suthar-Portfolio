@@ -40,7 +40,7 @@ python manage.py runserver
    - `DATABASE_URL`: your PostgreSQL connection string
    - `SECRET_KEY`: a strong random Django secret key
    - `DEBUG`: `False`
-4. Deploy. `build_files.sh` will automatically install dependencies, collect static files, run `migrate`, and run `seed_portfolio` to populate your portfolio content into PostgreSQL.
+4. Deploy. Vercel will serve static files via `@vercel/static` and WhiteNoise, and `portfolio_core/wsgi.py` will automatically run `migrate` and `seed_portfolio` on first startup if the database is empty.
 
 ## Main folders
 
