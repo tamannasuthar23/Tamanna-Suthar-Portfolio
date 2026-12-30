@@ -102,6 +102,8 @@ class Experience(models.Model):
         blank=True, 
         help_text="Comma-separated technologies (e.g. Python, Django, REST API)"
     )
+    github_url = models.URLField(blank=True, default="")
+    live_url = models.URLField(blank=True, default="")
     order = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -174,6 +176,25 @@ class Project(models.Model):
         if self.tech_stack:
             return [t.strip() for t in self.tech_stack.split(',') if t.strip()]
         return []
+
+
+class Certificate(models.Model):
+    title = models.CharField(max_length=160)
+    issuer = models.CharField(max_length=120)
+    issue_date = models.CharField(max_length=60, blank=True)
+    credential_type = models.CharField(max_length=80, blank=True)
+    description = models.TextField()
+    static_image_name = models.CharField(
+        max_length=255,
+        help_text="Path under static/, e.g. images/certificates/scaler_javascript.jpg"
+    )
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return f"{self.title} - {self.issuer}"
 
 
 class ContactMessage(models.Model):

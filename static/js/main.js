@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setupScrollReveal();
     setupNavigation();
     setupTimelineFilters();
+    setupCertificateModal();
     setupBackToTop();
     setupContactForm();
 });
@@ -115,6 +116,57 @@ function setupTimelineFilters() {
                 item.style.display = (filter === 'all' || filter === type) ? 'flex' : 'none';
             });
         });
+    });
+}
+
+function setupCertificateModal() {
+    const modal = document.getElementById('certificateModal');
+    const modalImg = document.getElementById('certificateModalImg');
+    const modalTitle = document.getElementById('certificateModalTitle');
+    const modalIssuer = document.getElementById('certificateModalIssuer');
+    const closeBtn = document.getElementById('certificateModalClose');
+    const triggers = document.querySelectorAll('.certificate-preview-btn');
+
+    if (!modal || !modalImg || !triggers.length) return;
+
+    function openModal(src, title, issuer) {
+        modalImg.src = src;
+        modalImg.alt = title + ' - ' + issuer;
+        modalTitle.textContent = title;
+        modalIssuer.textContent = issuer;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            openModal(
+                btn.getAttribute('data-cert-src'),
+                btn.getAttribute('data-cert-title'),
+                btn.getAttribute('data-cert-issuer')
+            );
+        });
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.querySelectorAll('[data-close-cert-modal]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('open')) {
+            closeModal();
+        }
     });
 }
 

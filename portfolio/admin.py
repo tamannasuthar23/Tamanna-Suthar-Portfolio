@@ -6,6 +6,7 @@ from .models import (
     SkillCategory,
     Skill,
     Project,
+    Certificate,
     ContactMessage
 )
 
@@ -82,6 +83,13 @@ class ProjectAdmin(admin.ModelAdmin):
     list_editable = ('is_featured', 'order')
     list_filter = ('is_featured', 'category')
     search_fields = ('title', 'description', 'tech_stack')
+
+
+@admin.register(Certificate)
+class CertificateAdmin(admin.ModelAdmin):
+    list_display = ('title', 'issuer', 'issue_date', 'order')
+    list_editable = ('order',)
+    search_fields = ('title', 'issuer', 'description')
 
 
 @admin.register(ContactMessage)

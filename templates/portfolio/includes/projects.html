@@ -50,10 +50,16 @@
                             {% endif %}
 
                             {% if exp.exp_type == 'project' %}
+                            {% if exp.github_url or exp.live_url %}
                             <div class="project-actions" style="margin-top: 12px;">
-                                <a href="https://github.com/tamannasuthar23" target="_blank" rel="noopener noreferrer" class="project-link">View Project</a>
-                                <a href="#" onclick="return false;" class="project-link" aria-disabled="true" title="Live link will be added after the project is hosted on Render">Live Project</a>
+                                {% if exp.github_url %}
+                                <a href="{{ exp.github_url }}" target="_blank" rel="noopener noreferrer" class="project-link">View Project</a>
+                                {% endif %}
+                                {% if exp.live_url %}
+                                <a href="{{ exp.live_url }}" target="_blank" rel="noopener noreferrer" class="project-link">Live Project</a>
+                                {% endif %}
                             </div>
+                            {% endif %}
                             {% endif %}
                         </div>
                     </div>

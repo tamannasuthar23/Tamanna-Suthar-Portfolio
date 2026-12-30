@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import JsonResponse
 from django.contrib import messages
 
-from .models import Profile, Service, Experience, SkillCategory
+from .models import Profile, Service, Experience, SkillCategory, Certificate
 from .forms import ContactForm
 
 
@@ -15,6 +15,7 @@ def index_view(request):
     services = Service.objects.filter(is_active=True).order_by('order')
     experiences = Experience.objects.all().order_by('order')
     skill_categories = SkillCategory.objects.prefetch_related('skills').all()
+    certificates = Certificate.objects.all().order_by('order', 'id')
 
     if request.method == 'POST':
         form = ContactForm(request.POST)
@@ -43,6 +44,7 @@ def index_view(request):
         'services': services,
         'experiences': experiences,
         'skill_categories': skill_categories,
+        'certificates': certificates,
         'form': form,
     }
 

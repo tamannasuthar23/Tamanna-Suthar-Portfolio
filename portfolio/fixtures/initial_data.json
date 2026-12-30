@@ -100,6 +100,8 @@
     "location": "Remote",
     "description": "Worked on practical full-stack development tasks involving responsive user interfaces, JavaScript interactions, and REST API integration. Gained exposure to modern development workflows and server-side application concepts.",
     "technologies": "HTML5, CSS3, JavaScript, Node.js, Express.js, React, RESTful APIs, Postman",
+    "github_url": "",
+    "live_url": "",
     "order": 1
   }
 },
@@ -113,7 +115,9 @@
     "period": "Academic Project",
     "location": "",
     "description": "A full-stack inventory management application designed to manage products, stock levels, sales, purchases, and supplier records. Developed using Django with a structured database to understand real-world inventory workflows and backend operations.",
-    "technologies": "Python, Django, HTML5, CSS3, JavaScript, SQL",
+    "technologies": "Python, Django, HTML5, CSS3, JavaScript, PostgreSQL",
+    "github_url": "https://github.com/tamannasuthar23/Inventory_Management_System",
+    "live_url": "https://inventory-management-system-g167.onrender.com/",
     "order": 2
   }
 },
@@ -128,6 +132,8 @@
     "location": "",
     "description": "Exploring the development of an AI-powered video editing platform that aims to convert natural language instructions into editable video timeline operations. The project focuses on understanding AI integration, video processing, automated captions, scene detection, and multi-track editing workflows.",
     "technologies": "React, TypeScript, Node.js, Express.js, MongoDB, Redis, BullMQ, FFmpeg, AI APIs",
+    "github_url": "",
+    "live_url": "",
     "order": 3
   }
 },
@@ -142,6 +148,8 @@
     "location": "",
     "description": "Currently pursuing BSc IT with a focus on software development, programming, database management, web technologies, and operating systems. Continuously strengthening technical knowledge through academic learning and practical projects.",
     "technologies": "Python, Java, JavaScript, SQL, MongoDB, Web Technologies, Software Engineering, Database Management",
+    "github_url": "",
+    "live_url": "",
     "order": 4
   }
 },
@@ -378,6 +386,83 @@
     "badge_color": "#9e8571",
     "order": 4,
     "is_featured": true
+  }
+},
+{
+  "model": "portfolio.certificate",
+  "pk": 1,
+  "fields": {
+    "title": "Full Stack Development Internship",
+    "issuer": "SaiKet Systems",
+    "issue_date": "Oct 2026",
+    "credential_type": "Internship Completion",
+    "description": "Completed a one-month Full Stack Development internship (Intern ID: SKS/A2/C165905), building practical frontend and backend web features with strong attention to detail.",
+    "static_image_name": "images/certificates/saiket_internship.jpg",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.certificate",
+  "pk": 2,
+  "fields": {
+    "title": "JavaScript Course: Unlocking the Power of JavaScript",
+    "issuer": "Scaler Topics",
+    "issue_date": "Aug 2026",
+    "credential_type": "Certificate of Excellence",
+    "description": "Earned a Certificate of Excellence after completing 70 video tutorials, 9 structured modules, and 8 hands-on coding challenges in modern JavaScript.",
+    "static_image_name": "images/certificates/scaler_javascript.jpg",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.certificate",
+  "pk": 3,
+  "fields": {
+    "title": "Understanding Prompt Engineering",
+    "issuer": "DataCamp",
+    "issue_date": "Aug 2026",
+    "credential_type": "Statement of Accomplishment",
+    "description": "Learned foundational prompt engineering techniques (#49,602,563) for designing clear, structured prompts and guiding large language models effectively.",
+    "static_image_name": "images/certificates/datacamp_prompt_engineering.jpg",
+    "order": 3
+  }
+},
+{
+  "model": "portfolio.certificate",
+  "pk": 4,
+  "fields": {
+    "title": "Gemini in Action: Building Agentic AI Agents with MCP",
+    "issuer": "Gujarat University (GUCPC) & Google Student Ambassador",
+    "issue_date": "Sept 2025",
+    "credential_type": "Certificate of Participation",
+    "description": "Participated in a technical seminar exploring agentic AI workflows with Gemini and the Model Context Protocol (MCP) for tool-connected AI applications.",
+    "static_image_name": "images/certificates/gucpc_gemini_mcp.jpg",
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.certificate",
+  "pk": 5,
+  "fields": {
+    "title": "Gen-AI & Prompt Engineering Bootcamp",
+    "issuer": "Adani Institute of Digital Technology Management (AIDTM)",
+    "issue_date": "Sept 2026",
+    "credential_type": "Certificate of Participation",
+    "description": "Completed a 1-day on-campus bootcamp covering generative AI fundamentals, practical workflows, and hands-on prompt engineering.",
+    "static_image_name": "images/certificates/aidtm_genai_bootcamp.jpg",
+    "order": 5
+  }
+},
+{
+  "model": "portfolio.contactmessage",
+  "pk": 1,
+  "fields": {
+    "name": "Tanu Suthar",
+    "email": "anchortanu2310@gmail.com",
+    "subject": "Project Inquiry",
+    "message": "I want to make website for my future anchoring progress with nice and attractive design and content.",
+    "created_at": "2026-11-28T05:18:22.307Z",
+    "is_read": true
   }
 }
 ]
