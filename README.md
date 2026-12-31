@@ -1,6 +1,6 @@
 # Tamanna Suthar — Portfolio
 
-This portfolio is built with Django, HTML, CSS, JavaScript, and PostgreSQL (for production), configured for Vercel's native zero-configuration Django deployment.
+This portfolio is built with Django, HTML, CSS, JavaScript, and PostgreSQL (for production), configured for deployment on **Render**.
 
 ## Run locally
 
@@ -32,25 +32,19 @@ python manage.py runserver
 
 6. Open http://127.0.0.1:8000/ in your browser.
 
-## Deploy on Vercel (Zero-Configuration Django)
+## Deploy on Render
 
-Vercel natively detects `manage.py`, resolves `WSGI_APPLICATION` from `portfolio_core/settings.py`, and collects static files automatically (`STATIC_ROOT = BASE_DIR / 'staticfiles'`) with WhiteNoise.
-
-1. Create a managed PostgreSQL database (such as Neon, Supabase, or Vercel Postgres) and copy its connection string.
-2. Run migrations and load the initial portfolio data into your production PostgreSQL database from your local machine:
-
-```powershell
-$env:DATABASE_URL="your_production_postgresql_url"
-python manage.py migrate
-python manage.py seed_if_empty
-```
-
-3. Push this repository to GitHub and import it into Vercel.
-4. In Vercel **Project Settings → Environment Variables**, add:
-   - `DATABASE_URL`: your PostgreSQL connection string (required in production)
-   - `SECRET_KEY`: a strong random Django secret key (required in production)
-   - `DEBUG`: `False`
-5. Deploy. Vercel will install `requirements.txt`, run `collectstatic`, and serve the Django application on Python 3.12.
+1. Create a PostgreSQL database on Render and copy its **Internal Database URL** (or External Database URL).
+2. Push this repository to GitHub.
+3. On Render, create a **Blueprint** (using `render.yaml`) or a **Web Service** with:
+   - **Runtime**: Python 3 (`3.12.10`)
+   - **Build Command**: `bash build.sh`
+   - **Start Command**: `gunicorn portfolio_core.wsgi:application`
+4. In Render **Environment Variables**, set:
+   - `DATABASE_URL`: your Render PostgreSQL connection string (required in production)
+   - `SECRET_KEY`: a strong random Django secret key (auto-generated when using `render.yaml`)
+   - `DEBUG`: `False` (automatically defaults to `False` on Render)
+5. Deploy. `build.sh` installs dependencies, collects static files into `staticfiles/` for WhiteNoise, runs `migrate`, and runs `seed_if_empty` to populate initial portfolio content.
 
 ## Main folders
 

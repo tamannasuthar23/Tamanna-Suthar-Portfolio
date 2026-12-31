@@ -24,41 +24,41 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-IS_PRODUCTION_HOST = bool(os.environ.get('VERCEL') or os.environ.get('RENDER'))
+IS_PRODUCTION = bool(os.environ.get('RENDER'))
 DEBUG = os.environ.get(
     'DEBUG',
-    'False' if IS_PRODUCTION_HOST else 'True',
+    'False' if IS_PRODUCTION else 'True',
 ).lower() in ('true', '1', 'yes')
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY') or os.environ.get('DJANGO_SECRET_KEY')
 if not SECRET_KEY:
-    if not DEBUG or IS_PRODUCTION_HOST:
+    if not DEBUG or IS_PRODUCTION:
         raise ImproperlyConfigured('SECRET_KEY environment variable is required in production.')
     SECRET_KEY = 'django-insecure-local-dev-only-key'
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get(
-        'ALLOWED_HOSTS',
-        '.vercel.app,.onrender.com,localhost,127.0.0.1',
-    ).split(',')
+    for host in os.environ.get('ALLOWED_HOSTS', '').split(',')
     if host.strip()
 ]
 RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
-if RENDER_EXTERNAL_HOSTNAME:
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+if not ALLOWED_HOSTS:
+    ALLOWED_HOSTS = ['.onrender.com', 'localhost', '127.0.0.1'] if (not DEBUG or IS_PRODUCTION) else ['*']
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
-    for origin in os.environ.get(
-        'CSRF_TRUSTED_ORIGINS',
-        'https://*.vercel.app',
-    ).split(',')
+    for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',')
     if origin.strip()
 ]
 if RENDER_EXTERNAL_HOSTNAME:
-    CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
+    render_origin = f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    if render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_origin)
+if IS_PRODUCTION and 'https://*.onrender.com' not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append('https://*.onrender.com')
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -111,7 +111,7 @@ WSGI_APPLICATION = 'portfolio_core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASE_URL = os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+DATABASE_URL = os.environ.get('DATABASE_URL')
 if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.parse(
@@ -133,7 +133,7 @@ elif os.environ.get('PGDATABASE'):
             'PORT': os.environ.get('PGPORT', '5432'),
         }
     }
-elif not DEBUG or IS_PRODUCTION_HOST:
+elif not DEBUG or IS_PRODUCTION:
     raise ImproperlyConfigured('DATABASE_URL environment variable is required in production.')
 else:
     DATABASES = {
