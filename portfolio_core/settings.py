@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -21,17 +23,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-!=-(-!*@_e!vg(e&o&c8bbl02(j@h85k1w=^veqbdyhd8elfy*',
-)
-
 # SECURITY WARNING: don't run with debug turned on in production!
+IS_PRODUCTION_HOST = bool(os.environ.get('VERCEL') or os.environ.get('RENDER'))
 DEBUG = os.environ.get(
     'DEBUG',
-    'False' if os.environ.get('VERCEL') or os.environ.get('RENDER') else 'True',
+    'False' if IS_PRODUCTION_HOST else 'True',
 ).lower() in ('true', '1', 'yes')
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = os.environ.get('SECRET_KEY') or os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if not DEBUG or IS_PRODUCTION_HOST:
+        raise ImproperlyConfigured('SECRET_KEY environment variable is required in production.')
+    SECRET_KEY = 'django-insecure-local-dev-only-key'
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -129,6 +133,8 @@ elif os.environ.get('PGDATABASE'):
             'PORT': os.environ.get('PGPORT', '5432'),
         }
     }
+elif not DEBUG or IS_PRODUCTION_HOST:
+    raise ImproperlyConfigured('DATABASE_URL environment variable is required in production.')
 else:
     DATABASES = {
         'default': {
