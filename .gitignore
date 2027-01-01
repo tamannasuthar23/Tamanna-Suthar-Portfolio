@@ -1,22 +1,15 @@
-
-# Python
-__pycache__/
-*.py[cod]
-
-# Django
-*.sqlite3
-staticfiles/
-media/
-
-# Virtual environment
-venv/
-.venv/
-env/
+# Dependencies & build
+node_modules/
+dist/
 
 # Environment variables
 .env
 .env.*
 
-# IDE files
+# Logs
+npm-debug.log*
+
+# OS & IDE files
+.DS_Store
 .idea/
 .vscode/
